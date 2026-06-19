@@ -24,7 +24,7 @@ function RegistrationForm() {
   };
 
   const handleSubmit = async () => {
-  const errs = validate();
+  const errs = validate(form);
   if (Object.keys(errs).length) { setErrors(errs); return; }
 
   setStatus('loading');
