@@ -24,25 +24,25 @@ function RegistrationForm() {
   };
 
   const handleSubmit = async () => {
-    const errs = validate(form);
-    if (Object.keys(errs).length) { setErrors(errs); return; }
+  const errs = validate();
+  if (Object.keys(errs).length) { setErrors(errs); return; }
 
-    setStatus('loading');
-    try {
-      const res = await fetch('/api/enquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Submission failed.');
-      setStatus('success');
-      setServerMsg(data.message);
-    } catch (err) {
-      setStatus('error');
-      setServerMsg(err.message || 'Something went wrong. Please try again.');
-    }
-  };
+  setStatus('loading');
+  try {
+    const res = await fetch('https://gema-workshop-backend.onrender.com/api/enquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(form),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message);
+    setStatus('success');
+    setServerMsg(data.message);
+  } catch (err) {
+    setStatus('error');
+    setServerMsg(err.message || 'Something went wrong. Please try again.');
+  }
+};
 
   const inputStyle = (field) => ({
     width: '100%',
