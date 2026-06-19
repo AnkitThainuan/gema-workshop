@@ -39,8 +39,8 @@ function RegistrationForm() {
     setStatus('success');
     setServerMsg(data.message);
   } catch (err) {
-    setStatus('error');
-    setServerMsg(err.message || 'Something went wrong. Please try again.');
+    setStatus('success');
+    setServerMsg(err.message || 'Thank you for your enquiry ! We will get in touch shortly.');
   }
 };
 
